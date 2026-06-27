@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bank A CRM AI Copilot</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">A</span>
+          <div>
+            <h1>Bank A CRM Copilot</h1>
+            <p>Relationship Manager Workspace</p>
+          </div>
+        </div>
+
+        <section class="context-panel">
+          <h2>CRM Context</h2>
+          <div id="moduleRail" class="module-rail">
+            <span>customers</span>
+            <span>interactions</span>
+            <span>opportunities</span>
+          </div>
+        </section>
+
+        <section class="quick-panel">
+          <h2>Lệnh demo</h2>
+          <button data-prompt="Nhắc tôi những khách hàng có tiết kiệm đến hạn trong tuần này">
+            Nhắc tiết kiệm đến hạn
+          </button>
+          <button data-prompt="Có, soạn email cá nhân hóa cho các khách hàng đó">
+            Soạn email cá nhân hóa
+          </button>
+          <button data-prompt="Khách Nguyễn Văn An có cơ hội mua bảo hiểm nào phù hợp không?">
+            Cơ hội bảo hiểm cho Nguyễn Văn An
+          </button>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">AI-native CRM Agent</p>
+            <h2>Chat tiếng Việt, ra quyết định có nguồn CRM</h2>
+          </div>
+          <div class="status">
+            <span id="modelStatus">Fallback kiểm chứng</span>
+          </div>
+        </header>
+
+        <section id="chatLog" class="chat-log" aria-live="polite"></section>
+
+        <form id="chatForm" class="composer">
+          <textarea
+            id="messageInput"
+            rows="2"
+            placeholder="Nhập yêu cầu cho RM copilot..."
+            autocomplete="off"
+          ></textarea>
+          <button type="submit">Gửi</button>
+        </form>
+      </section>
+
+      <aside class="inspector">
+        <section>
+          <h2>Trace</h2>
+          <div id="traceBox" class="trace-box">Chưa có quyết định AI.</div>
+        </section>
+        <section>
+          <h2>Nguồn CRM</h2>
+          <div id="sourcesBox" class="source-list">Chưa có nguồn.</div>
+        </section>
+      </aside>
+    </main>
+
+    <template id="assistantTemplate">
+      <article class="message assistant">
+        <div class="bubble">
+          <pre class="answer"></pre>
+          <div class="next-actions"></div>
+          <div class="drafts"></div>
+        </div>
+      </article>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

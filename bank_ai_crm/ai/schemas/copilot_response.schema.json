@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bank A CRM Copilot Response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "prompt_version",
+    "intent",
+    "language",
+    "answer",
+    "confidence",
+    "needs_approval",
+    "fallback_used",
+    "next_actions",
+    "drafts",
+    "mcp_actions",
+    "sources",
+    "safety_notes",
+    "trace"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "prompt_version": { "type": "string", "const": "crm_copilot_v1" },
+    "intent": {
+      "type": "string",
+      "enum": [
+        "reminder",
+        "draft_email",
+        "call_script",
+        "next_best_action",
+        "module_navigation",
+        "customer_question",
+        "risk_review",
+        "safety_review",
+        "unknown"
+      ]
+    },
+    "language": { "type": "string", "const": "vi" },
+    "answer": { "type": "string", "minLength": 1 },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "needs_approval": { "type": "boolean" },
+    "fallback_used": { "type": "boolean" },
+    "next_actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "type", "label", "rationale", "priority", "requires_approval"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": [
+              "open_customer",
+              "open_opportunity",
+              "draft_email",
+              "call_script",
+              "schedule_follow_up",
+              "ask_clarifying_question",
+              "review_campaign"
+            ]
+          },
+          "label": { "type": "string" },
+          "rationale": { "type": "string" },
+          "priority": { "type": "string", "enum": ["high", "medium", "low"] },
+          "requires_approval": { "type": "boolean" }
+        }
+      }
+    },
+    "drafts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "type",
+          "target_customer_id",
+          "target_customer_name",
+          "subject",
+          "content",
+          "editable",
+          "approval_required"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string", "enum": ["email", "call_script"] },
+          "target_customer_id": { "type": "string" },
+          "target_customer_name": { "type": "string" },
+          "subject": { "type": "string" },
+          "content": { "type": "string" },
+          "editable": { "type": "boolean" },
+          "approval_required": { "type": "boolean" }
+        }
+      }
+    },
+    "mcp_actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tool", "module", "input", "status", "summary"],
+        "properties": {
+          "tool": { "type": "string" },
+          "module": { "type": "string" },
+          "input": { "type": "object" },
+          "status": { "type": "string", "enum": ["completed", "skipped", "failed"] },
+          "summary": { "type": "string" }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["endpoint", "record_id", "label", "fields"],
+        "properties": {
+          "endpoint": { "type": "string" },
+          "record_id": { "type": "string" },
+          "label": { "type": "string" },
+          "fields": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "safety_notes": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "trace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["retrieval_summary", "decision_factors", "fallback_reason", "validation"],
+      "properties": {
+        "retrieval_summary": { "type": "string" },
+        "decision_factors": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "fallback_reason": { "type": "string" },
+        "validation": { "type": "string" }
+      }
+    }
+  }
+}
